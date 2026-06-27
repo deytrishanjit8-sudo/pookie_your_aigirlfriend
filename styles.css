@@ -1,0 +1,214 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Pookie design system — premium dark mode with neon pink accents.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-pookie: var(--pookie);
+  --color-pookie-foreground: var(--pookie-foreground);
+  --color-user-bubble: var(--user-bubble);
+  --color-user-bubble-foreground: var(--user-bubble-foreground);
+  --color-pookie-bubble: var(--pookie-bubble);
+  --color-pookie-bubble-foreground: var(--pookie-bubble-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Deep black background, near-white foreground */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.97 0 0);
+
+  --card: oklch(0.17 0.005 350);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.17 0.005 350);
+  --popover-foreground: oklch(0.97 0 0);
+
+  /* Neon pink #FF4FA3 ≈ oklch(0.68 0.23 350) */
+  --primary: oklch(0.68 0.23 350);
+  --primary-foreground: oklch(0.13 0 0);
+
+  --secondary: oklch(0.22 0.02 350);
+  --secondary-foreground: oklch(0.97 0 0);
+
+  --muted: oklch(0.2 0.01 350);
+  --muted-foreground: oklch(0.72 0.01 350);
+
+  --accent: oklch(0.25 0.05 350);
+  --accent-foreground: oklch(0.97 0 0);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 0.23 350);
+
+  --pookie: oklch(0.68 0.23 350);
+  --pookie-foreground: oklch(0.13 0 0);
+
+  /* User bubble: neon pink gradient with dark text */
+  --user-bubble: oklch(0.68 0.23 350);
+  --user-bubble-foreground: oklch(0.13 0 0);
+
+  /* Pookie's bubble: dark card with light text */
+  --pookie-bubble: oklch(0.2 0.01 350);
+  --pookie-bubble-foreground: oklch(0.95 0 0);
+
+  --sidebar: oklch(0.15 0 0);
+  --sidebar-foreground: oklch(0.97 0 0);
+  --sidebar-primary: oklch(0.68 0.23 350);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.22 0.02 350);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.68 0.23 350);
+
+  --neon: #ff4fa3;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  /* Telegram-style doodle hearts pattern */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'><g fill='none' stroke='%23ff4fa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.55'><path d='M30 50 c-10 -14 10 -28 18 -14 c8 -14 28 0 18 14 c-5 8 -18 18 -18 18 s-13 -10 -18 -18 z'/><path d='M150 30 c-8 -11 8 -22 14 -11 c6 -11 22 0 14 11 c-4 6 -14 14 -14 14 s-10 -8 -14 -14 z'/><path d='M100 120 c-12 -16 12 -32 20 -16 c8 -16 32 0 20 16 c-6 9 -20 20 -20 20 s-14 -11 -20 -20 z'/><path d='M40 170 c-7 -10 7 -20 12 -10 c5 -10 20 0 12 10 c-3 5 -12 12 -12 12 s-9 -7 -12 -12 z'/><path d='M180 160 c-10 -14 10 -28 18 -14 c8 -14 28 0 18 14 c-5 8 -18 18 -18 18 s-13 -10 -18 -18 z'/></g></svg>");
+    background-repeat: repeat;
+    opacity: 0.08;
+    animation: heart-drift 60s linear infinite;
+  }
+
+  @keyframes heart-drift {
+    from { background-position: 0 0; }
+    to { background-position: 220px 440px; }
+  }
+
+  /* Keep app content above the pattern */
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Neon glow on interactive buttons */
+  button:not(:disabled):hover,
+  button:not(:disabled):focus-visible,
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):hover {
+    box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.35),
+                0 0 18px rgba(255, 79, 163, 0.35),
+                0 0 36px rgba(255, 79, 163, 0.15);
+    transition: box-shadow 0.25s ease;
+  }
+}
+
+@utility bubble-user {
+  background: linear-gradient(135deg, #ff4fa3, #ff7ab8);
+  color: var(--color-user-bubble-foreground);
+  box-shadow: 0 0 24px rgba(255, 79, 163, 0.25);
+}
+
+@utility bubble-pookie {
+  background-color: var(--color-pookie-bubble);
+  color: var(--color-pookie-bubble-foreground);
+  border: 1px solid rgba(255, 79, 163, 0.12);
+}
+
+@utility heart-pulse {
+  animation: heart-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes heart-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 79, 163, 0.6)); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(255, 79, 163, 0.9)); }
+}
+
+/* Ambient animated glow around the chat surface */
+@utility chat-ambient {
+  position: relative;
+}
+@utility chat-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40rem 28rem at 20% 20%, rgba(255, 79, 163, 0.18), transparent 70%),
+    radial-gradient(36rem 24rem at 85% 80%, rgba(255, 79, 163, 0.12), transparent 70%);
+  animation: ambient-pulse 8s ease-in-out infinite;
+}
+
+@keyframes ambient-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
